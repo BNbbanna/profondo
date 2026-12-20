@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070a">
+<meta name="description" content="Studia come se scorressi TikTok: indovina prima, leggi dopo, e le card si allungano ogni giorno.">
+<title>Profondo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { color-scheme: dark; --bg: #07070a; --fg: #f4f2f8; --mut: #a7a3b5; --line: #2a2833; --acc: hsl(330 90% 65%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { min-height: 100dvh; overscroll-behavior-y: none; }
+  h1, h2 { margin: 0; line-height: 1.2; }
+  button { font: inherit; color: inherit; background: #1c1b23; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; cursor: pointer; touch-action: manipulation; }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .45; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .screen { max-width: 560px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 18px 48px; }
+  .empty { color: var(--mut); text-align: center; padding: 18px 0; }
+
+  /* home */
+  .top { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .top h1 { flex: 1; font-size: 28px; letter-spacing: -.02em; background: linear-gradient(90deg, #ff3d7f, #ff8a3d, #ffd23d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .top button { width: 46px; height: 46px; padding: 0; border-radius: 50%; font-size: 19px; }
+  .level { background: #14131a; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .level div:first-child { font-weight: 700; }
+  .bar { height: 10px; background: #26242f; border-radius: 9px; margin: 10px 0 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff3d7f, #ffd23d); border-radius: 9px; transition: width .6s; }
+  .level small, .book small { color: var(--mut); }
+  .wpc { margin: 16px 2px 4px; }
+  .rev { margin: 4px 2px; color: #8fd3ff; }
+  .start { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin: 16px 0 8px; }
+  .primary { background: linear-gradient(135deg, #ff3d7f, #ff8a3d); border: none; font-weight: 800; font-size: 20px; padding: 18px; color: #fff; }
+  .h { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); margin: 26px 2px 10px; }
+  .book { display: flex; align-items: center; gap: 10px; background: #14131a; border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 10px 14px; margin-bottom: 8px; }
+  .book.on { border-color: hsl(var(--h) 70% 55%); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: hsl(var(--h) 85% 60%); flex: none; }
+  .bt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .bt b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book button { padding: 9px 12px; }
+  .add, .ghost { width: 100%; margin-top: 6px; background: transparent; border-style: dashed; }
+  .more { margin-top: 14px; background: #101016; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+  .more summary { cursor: pointer; font-weight: 600; }
+  .more p, .more li { color: var(--mut); line-height: 1.5; }
+  .more .btns { display: grid; gap: 8px; margin-top: 12px; }
+  .file { display: block; text-align: center; background: #1c1b23; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; cursor: pointer; }
+  .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .file:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+
+  /* aggiungi */
+  .sub-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .sub-top button { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+  .sub-top h1 { font-size: 22px; }
+  label.lab { display: block; color: var(--mut); font-size: 14px; margin: 14px 2px 6px; }
+  textarea, input[type=text] { width: 100%; font: inherit; color: inherit; background: #121118; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  textarea { min-height: 42dvh; resize: vertical; line-height: 1.45; }
+  #addInfo { color: #7fe0a8; min-height: 1.4em; margin: 8px 2px; }
+  .tip { background: #15121f; border: 1px solid #3a2a55; border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; }
+  .tip p { margin: 0 0 10px; color: #d9d0ee; line-height: 1.45; }
+  pre { white-space: pre-wrap; font-size: 13px; color: var(--mut); background: #0d0c12; padding: 12px; border-radius: 12px; }
+
+  /* feed */
+  #feed.screen { max-width: none; padding: 0; }
+  #hud { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 12px 18px; background: linear-gradient(#000c, transparent); pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  #hud button { width: 42px; height: 42px; padding: 0; border-radius: 50%; background: #0008; border: 1px solid #ffffff22; }
+  #hud button[aria-pressed=true] { background: var(--acc); color: #000; }
+  #hudTitle { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: #ffffffcc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hudPts, #timer { font-weight: 800; font-size: 15px; background: #0008; border-radius: 20px; padding: 7px 11px; }
+  #timer { color: #ffd23d; }
+  .fly { position: absolute; right: 64px; top: 52px; font-weight: 900; font-size: 20px; animation: fly 1.1s ease-out forwards; }
+  .fly.up { color: #7fe0a8; } .fly.down { color: #ff6b7d; }
+  @keyframes fly { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-34px); } }
+
+  #feedList { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+  #feedList::-webkit-scrollbar { display: none; }
+  #feedList.lock { overflow: hidden; }
+  .item { height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; position: relative; display: flex; flex-direction: column; justify-content: center;
+    padding: calc(76px + env(safe-area-inset-top)) 22px calc(92px + env(safe-area-inset-bottom));
+    background: radial-gradient(130% 85% at 15% 5%, hsl(var(--h) 70% 21%), hsl(var(--h) 55% 8%) 62%, #050507); }
+  .item > * { width: 100%; max-width: 34rem; margin-inline: auto; }
+  .meta { color: hsl(var(--h) 45% 78%); font-size: 13px; font-weight: 600; margin-bottom: 14px; opacity: .85; }
+  .card { padding-bottom: calc(156px + env(safe-area-inset-bottom)); -webkit-user-select: none; user-select: none; }
+  .card .body { overflow-y: auto; line-height: 1.45; font-weight: 500; overscroll-behavior: auto; }
+  .card .body p { margin: 0 0 .75em; }
+  .qa { margin-bottom: .9em; }
+  .qa p { margin: 0; }
+  .qa .q, .stmt .q { color: hsl(var(--h) 90% 78%); font-weight: 700; margin-bottom: .3em; }
+  .heart { position: absolute; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; border-radius: 50%; font-size: 24px; background: #0007; border: 1px solid #ffffff1c; color: #ffffffaa; }
+  .heart.on { color: #ff3d7f; }
+  .burst { position: absolute; left: 50%; top: 45%; font-size: 110px; color: #ff3d7f; pointer-events: none; transform: translate(-50%, -50%); animation: burst .8s ease-out forwards; width: auto; }
+  @keyframes burst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
+
+  .kicker { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--h) 90% 75%); margin-bottom: 8px; }
+  .item h2 { font-size: 30px; margin-bottom: 10px; }
+  .sub { color: #d8d4e4; line-height: 1.45; margin: 6px 0 14px; }
+  .stmt { font-size: 22px; font-weight: 650; line-height: 1.35; background: #ffffff0e; border: 1px solid #ffffff1e; border-radius: 20px; padding: 18px; }
+  .stmt p { margin: 0; }
+  .stmt small { color: var(--mut); font-weight: 600; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; background: #00000055; }
+  .row button small { color: var(--mut); font-size: 13px; }
+  .big { padding: 18px 12px; font-size: 19px; font-weight: 800; }
+  [data-a=v] { background: #10301f !important; border-color: #2f9a62; }
+  [data-a=f] { background: #34121a !important; border-color: #bd4152; }
+  .answer { font-size: 24px; font-weight: 900; margin: 16px 0 6px; }
+  .answer.yes { color: #6ee7a5; } .answer.no { color: #ff7285; }
+  .score { display: flex; gap: 8px; flex-wrap: wrap; }
+  .score span { padding: 6px 12px; border-radius: 20px; font-weight: 800; }
+  .ok { background: #12402a; color: #8ff0b9; } .ko { background: #461822; color: #ff9aa8; }
+  .aha { font-size: 19px; font-weight: 800; color: #ffd23d; margin: 12px 0 0; }
+  .why { color: #d8d4e4; line-height: 1.45; margin: 12px 0 0; }
+  .info { font-size: 19px; line-height: 1.45; }
+  .info p { color: #d8d4e4; }
+
+  /* preferite e progressi */
+  .fav { background: radial-gradient(130% 90% at 10% 0%, hsl(var(--h) 60% 18%), #101016 70%); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 12px; line-height: 1.45; }
+  .fav p { margin: 0 0 .6em; }
+  .fav button { margin-top: 6px; font-size: 14px; padding: 8px 12px; }
+  #tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  #tiles div { background: #14131a; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  #tiles b { display: block; font-size: 26px; }
+  #tiles small { color: var(--mut); }
+  #chart { background: #14131a; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+  #chart h2 { font-size: 15px; color: var(--mut); font-weight: 600; margin: 0 0 6px; }
+  #chart svg { width: 100%; height: auto; display: block; }
+  #chart .lab { fill: var(--fg); font-size: 12px; font-weight: 700; }
+  #chart .ax { fill: var(--mut); font-size: 11px; }
+
+  #toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); background: #f4f2f8; color: #111; font-weight: 700; padding: 12px 18px; border-radius: 24px; opacity: 0; pointer-events: none; transition: .25s; z-index: 10; max-width: 90vw; text-align: center; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.big { top: 42%; bottom: auto; font-size: 24px; padding: 20px 26px; background: linear-gradient(135deg, #ff3d7f, #ffd23d); color: #000; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<main id="home" class="screen">
+  <header class="top">
+    <h1>Profondo</h1>
+    <button id="goStats" aria-label="Progressi">📈</button>
+    <button id="goFavs" aria-label="Card preferite">♥</button>
+  </header>
+  <section class="level" aria-label="Livello">
+    <div id="lvl"></div>
+    <div class="bar"><i id="lvlBar"></i></div>
+    <small id="lvlPts"></small>
+  </section>
+  <p id="homeWpc" class="wpc"></p>
+  <p id="homeRev" class="rev"></p>
+  <div id="startBtns" class="start">
+    <button id="startInf" class="primary">▶ Inizia</button>
+    <button id="startMin">⏱ Solo 1 minuto</button>
+  </div>
+  <h2 class="h">I tuoi riassunti</h2>
+  <div id="books"></div>
+  <button id="goAdd" class="add">+ Aggiungi un riassunto</button>
+  <button id="tryExample" class="ghost">✨ Prova con un esempio</button>
+
+  <details class="more">
+    <summary>Come funziona</summary>
+    <ol>
+      <li>Incolla un riassunto, oppure prova l'esempio.</li>
+      <li>🔮 Prima di ogni parte <b>indovini</b> se alcune frasi sono vere o false e <b>scommetti</b> punti.</li>
+      <li>📖 Leggi le card scorrendo, come su TikTok, e cerchi le risposte.</li>
+      <li>⚖️ Alla fine arriva il <b>verdetto</b>: vedi cosa avevi indovinato e cosa hai imparato leggendo.</li>
+      <li>📏 Se resti concentrato, le card si allungano un po' ogni giorno. Se scorri troppo in fretta, arriva una domanda.</li>
+      <li>🔁 Gli errori tornano nei giorni dopo, finché non li sai.</li>
+    </ol>
+  </details>
+  <details class="more">
+    <summary>Impostazioni e backup</summary>
+    <p>I tuoi riassunti restano solo su questo telefono. Ogni tanto fai un backup.</p>
+    <div class="btns">
+      <button id="exportBtn">⬇️ Esporta backup</button>
+      <label class="file">⬆️ Importa backup<input id="importFile" type="file" accept=".json,application/json"></label>
+      <button id="recalib">🧪 Rifai il test di partenza</button>
+    </div>
+  </details>
+</main>
+
+<main id="add" class="screen" hidden>
+  <header class="sub-top"><button data-back aria-label="Indietro">←</button><h1>Aggiungi un riassunto</h1></header>
+  <div class="tip">
+    <p><b>Per i risultati migliori</b> chiedi il riassunto a un'AI (ChatGPT, Claude…) con questo prompt: aggiunge le frasi vero/falso giuste per l'app.</p>
+    <button id="copyPrompt">📋 Copia il prompt per l'AI</button>
+    <details id="promptBox"><summary>Leggi il prompt</summary><pre id="promptText"></pre></details>
+  </div>
+  <p class="sub" style="color:var(--mut)">Va bene anche un riassunto normale o un file di flashcard della skill /libro (righe "Domanda :: Risposta"): le domande le crea l'app.</p>
+  <label class="lab" for="addTitle">Titolo</label>
+  <input id="addTitle" type="text" placeholder="Titolo (facoltativo)" autocomplete="off">
+  <label class="lab" for="addText">Testo del riassunto</label>
+  <textarea id="addText" placeholder="Incolla qui il riassunto…"></textarea>
+  <p id="addInfo" aria-live="polite"></p>
+  <div class="btns" style="display:grid;gap:8px">
+    <button id="addSave" class="primary">Salva e inizia ▶</button>
+    <label class="file">📄 Carica un file .txt<input id="addFile" type="file" accept=".txt,.md,text/plain"></label>
+  </div>
+</main>
+
+<main id="feed" class="screen" hidden>
+  <div id="hud">
+    <button id="hudClose" aria-label="Chiudi">✕</button>
+    <span id="hudTitle"></span>
+    <span id="timer" hidden>1:00</span>
+    <span id="hudPts"></span>
+    <button id="hudTts" aria-label="Lettura ad alta voce" aria-pressed="false">🔊</button>
+  </div>
+  <div id="feedList"></div>
+</main>
+
+<main id="stats" class="screen" hidden>
+  <header class="sub-top"><button data-back aria-label="Indietro">←</button><h1>I tuoi progressi</h1></header>
+  <div id="tiles"></div>
+  <div id="chart"></div>
+</main>
+
+<main id="favs" class="screen" hidden>
+  <header class="sub-top"><button data-back aria-label="Indietro">←</button><h1>Card preferite</h1></header>
+  <div id="favList"></div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
